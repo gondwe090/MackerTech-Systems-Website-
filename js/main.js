@@ -48,3 +48,34 @@ if (contactForm) {
     window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
   });
 }
+
+// Smart Header: Hide on scroll down, show on scroll up
+
+const header = document.querySelector('.site-header');
+
+let lastScrollPosition = window.scrollY;
+
+window.addEventListener('scroll', () => {
+
+    const currentScrollPosition = window.scrollY;
+
+    // Keep header visible at the top
+    if (currentScrollPosition <= 50) {
+        header.classList.remove('header-hidden');
+        lastScrollPosition = currentScrollPosition;
+        return;
+    }
+
+    // Scrolling down: hide header
+    if (currentScrollPosition > lastScrollPosition) {
+        header.classList.add('header-hidden');
+    }
+
+    // Scrolling up: show header
+    else {
+        header.classList.remove('header-hidden');
+    }
+
+    lastScrollPosition = currentScrollPosition;
+
+});
