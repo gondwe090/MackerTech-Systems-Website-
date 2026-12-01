@@ -767,7 +767,8 @@ h2 span,
   letter-spacing: 1px;
 }
 .project-blue {
-  background: linear-gradient(135deg, #0757b3, #1391ff);
+  background: url(assets/Uni_Hostel_Finder_Logo.png) no-repeat;
+  background-size: contain;
   color: #fff;
 }
 .project-light {
@@ -1198,4 +1199,14 @@ h2 span,
     width: 42px;
     height: 42px;
   }
+}
+
+#project-card-image{
+  width: 20px;
+  height: 50px;
+
+}
+#project-card{
+  width: 50px;
+  height: auto;
 }
